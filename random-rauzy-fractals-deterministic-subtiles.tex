@@ -1,0 +1,458 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Rz}{\mathcal R}
+\newcommand{\Lp}{\mathcal L}
+
+\title{Random Rauzy fractals as unions of deterministic Rauzy subtiles}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Gohlke, Mitchell, Rust and Samuel attached a Rauzy fractal and its subtiles to every compatible irreducible Pisot random
+substitution, and asked whether these sets are the Rauzy fractal and unions of subtiles of a deterministic Pisot
+substitution. We show that they are. For a compatible, primitive, irreducible Pisot random substitution with Perron
+eigenvalue $\lambda$ there is a primitive deterministic substitution $\tau$ with Perron eigenvalue $\lambda^q$ for some
+$q\ge1$, together with a linear isomorphism between the contracting spaces, under which every subtile of the random
+substitution is a union of subtiles of $\tau$. The substitution $\tau$ acts on the gaps between the cut points of all
+realisations at once, and the proof shows that only finitely many gap types occur.
+\end{abstract}
+
+\section{Introduction}
+
+Let $A$ be a finite alphabet. A random substitution $\vartheta$ assigns to every letter $a\in A$ a finite nonempty set
+$\vartheta(a)$ of nonempty words; it acts on a word by replacing each occurrence of each letter, independently, by one of
+the words assigned to that letter. Gohlke, Mitchell, Rust and Samuel \cite{GMRS} defined a Rauzy fractal
+$\Rz_\vartheta$ and subtiles $\Rz_{\vartheta,a}$ for every compatible irreducible Pisot random substitution, through the
+prefixes of its realisations, and showed that the subtiles are the attractor of a graph-directed iterated function
+system whose pieces may overlap \cite[Theorem~4.7]{GMRS}. They asked \cite[Question~8.2]{GMRS} whether there is a
+deterministic Pisot substitution $\tau$ on some alphabet $B$ with $\Rz_\tau=\Rz_\vartheta$, and whether $\tau$ can be
+chosen so that every $\Rz_{\vartheta,a}$ is a union of subtiles $\Rz_{\tau,b}$. For the random Fibonacci substitution
+they gave such a $\tau$, the reducible Pisot substitution $1\mapsto232$, $2\mapsto1$, $3\mapsto2$, with each letter
+corresponding to an element of a partition of $\Rz_\vartheta$; for random tribonacci and related three-letter examples they report
+computer-assisted constructions of Mercat, on alphabets considerably larger than the original one
+\cite[Section~8]{GMRS}.
+
+The following theorem answers both parts of the question. The two fractals live in different spaces, the contracting
+space $V$ of the random substitution and the contracting space $W$ of $\tau$, so the equality is stated through a linear
+isomorphism $F\colon W\to V$. The definitions are recalled in Section~\ref{sec:setting}.
+
+\begin{theorem}\label{thm:main}
+Let $\vartheta$ be a compatible, primitive, irreducible Pisot random substitution on $A$ with substitution matrix $M$
+and Perron eigenvalue $\lambda$. There are a positive integer $q$, a primitive deterministic substitution $\tau$ on a
+finite alphabet $H$ whose Perron eigenvalue is $\lambda^q$, a linear isomorphism $F\colon W\to V$ and subsets
+$H_a\subset H$ for $a\in A$ such that
+\[
+F\Bigl(\bigcup_{h\in H_a}\Rz_{\tau,h}\Bigr)=\Rz_{\vartheta,a}\quad(a\in A),\qquad \bigcup_{a\in A}H_a=H,\qquad
+F(\Rz_\tau)=\Rz_\vartheta .
+\]
+Moreover $F$ is the restriction to $W$ of a linear map $D\colon\R^H\to\R^A$ with $D(\Z^H)\subset\Z^A$ and $DN=M^qD$,
+where $N$ is the substitution matrix of $\tau$.
+\end{theorem}
+
+The substitution $\tau$ comes from a refinement that treats all realisations at once. Give each letter $b$ the length
+$\ell_b$, the $b$-th entry of a positive left Perron vector of $M$. Every realisation of $\vartheta^n(b_0)$ then tiles
+the interval $[0,\lambda^n\ell_{b_0}]$, and we cut this interval at the endpoints of all tiles of all realisations. A gap
+between consecutive cut points carries a finite record: its displacement vector in $\Z^A$ and the list of tiles, from
+all realisations, that cover it. Inflating a gap by one level and cutting again produces a word of gaps determined by
+the record alone, which defines a deterministic substitution on gap records (Proposition~\ref{prop:gap}). Bounded
+projected prefixes and the discreteness of $\Z^A$ make the set of records finite (Lemma~\ref{lem:finite}). A cyclic
+class of a terminal strongly connected component of this substitution gives $\tau$, and the map $D$ sends a record to
+its displacement vector (Section~\ref{sec:component}). A gap is put in $H_a$ when some realisation has a tile of letter
+$a$ starting at its left end.
+
+The construction gives no useful bound on $|H|$, and $\tau$ is in general reducible, as in the Fibonacci example of
+\cite{GMRS}. Questions on the size of $\tau$, on its irreducibility and on the measures of \cite{GMRS} are collected in
+Section~\ref{sec:open}.
+
+\section{Setting}\label{sec:setting}
+
+We follow \cite[Definitions~2.3--2.5 and~4.1]{GMRS}. For a word $u$ let $\psi(u)\in\Z^A$ be its letter-count vector, and
+let $e_b$ be the coordinate vector of $b\in A$. Write $\vartheta^n(b)$ for the set of words obtained from $b$ after $n$
+steps, with $\vartheta^0(b)=\{b\}$. The random substitution is compatible if all words in $\vartheta(b)$ have the same
+letter-count vector, which is then $Me_b$. It is primitive if $M$ is primitive, with Perron eigenvalue $\lambda>1$, and a
+compatible primitive random substitution is irreducible Pisot if $\lambda$ is a Pisot number and the characteristic
+polynomial of $M$ is irreducible over $\Z$. In this case all eigenvalues other than $\lambda$ have modulus less than
+one.
+
+A letter $a$ is eventually first, $a\in A_1$, if for some $c\in A$ the letter $a$ is the first letter of a word in
+$\vartheta^n(c)$ for infinitely many $n$. The prefix language is
+\[
+\Lp_{\vartheta,p}=\{u: u\text{ is a prefix of a word in }\vartheta^k(b)\text{ for some }k\ge0\text{ and }b\in A_1\}.
+\]
+Let $V\subset\R^A$ be the sum of the eigenspaces of $M$ for the eigenvalues other than $\lambda$, taken over $\R$, and
+let $\pi\colon\R^A\to V$ be the projection along the eigenline of $\lambda$. Then
+\[
+\Rz_{\vartheta,a}=\overline{\{\pi\psi(u): ua\in\Lp_{\vartheta,p}\}},\qquad \Rz_\vartheta=\bigcup_{a\in A}\Rz_{\vartheta,a}.
+\]
+The substitution $\tau$ of Theorem~\ref{thm:main} may be reducible and need not be unimodular. For it we define
+the subtiles directly, with the projection used by Siegel and Thuswaldner \cite[Section~2.2.2]{ST} for unit Pisot
+substitutions. Let $\tau$ be primitive on $H$ with substitution matrix $N$ and Perron eigenvalue $\mu$, a Pisot
+number. Let $W\subset\R^H$ be the sum of the eigenspaces of $N$ for the Galois conjugates of $\mu$ other than $\mu$, and
+let $\pi_\tau\colon\R^H\to W$ be the projection along the sum of the generalised eigenspaces of all other eigenvalues of
+$N$, which is a complementary $N$-invariant subspace. With $\psi_H$ the letter count on $H$ and $H_1$ the eventually first
+letters of $\tau$,
+\[
+\Rz_{\tau,h}=\overline{\{\pi_\tau\psi_H(p): ph\in\Lp_{\tau,p}\}},\qquad \Rz_\tau=\bigcup_{h\in H}\Rz_{\tau,h}.
+\]
+In Section~\ref{sec:component} we check that the conjugates of $\mu$ are simple eigenvalues of $N$, so $W$ is a sum of
+eigenspaces.
+
+\section{The gap substitution}\label{sec:gap}
+
+Throughout, $\vartheta$ is as in Theorem~\ref{thm:main}. Fix a positive row vector $\ell$ with $\ell M=\lambda\ell$, and
+write $\ell_b=\ell e_b$ and $B=\max_b\ell_b$.
+
+\begin{lemma}\label{lem:coords}
+The map $v\mapsto(\ell v,\pi v)$ is a linear isomorphism $\R^A\to\R\times V$, and $\ell$ is injective on $\Q^A$.
+\end{lemma}
+
+\begin{proof}
+The row vector $\ell$ vanishes on every eigenvector of $M$ for an eigenvalue $\kappa\ne\lambda$, since
+$\lambda\ell v=\ell Mv=\kappa\ell v$; so $\ell$ vanishes on $V$. It is positive on a positive right Perron vector, which
+spans the complement of $V$. This gives the first statement. The kernel of $\ell$ in $\Q^A$ is a rational subspace
+invariant under $M$, because $\ell Mv=\lambda\ell v$. It is proper, and a nonzero proper rational invariant subspace would
+give a proper factor of the characteristic polynomial of $M$ over $\Q$. So the kernel is zero.
+\end{proof}
+
+\begin{lemma}\label{lem:bounded}
+There is $C$ such that $|\pi\psi(u)|\le C$ for every prefix $u$ of every word in $\vartheta^n(b)$, for all $n\ge0$ and
+$b\in A$.
+\end{lemma}
+
+\begin{proof}
+A word $w\in\vartheta^n(b)$ with $n\ge1$ is obtained from a word $w'\in\vartheta^{n-1}(b)$ by replacing each letter.
+A prefix $u$ of $w$ consists of the replacements of a prefix $u'$ of $w'$, followed by a prefix of the replacement of the
+next letter. Hence $\psi(u)=M\psi(u')+d$, where $d$ is the letter-count vector of a prefix of a word in some
+$\vartheta(c)$. By induction,
+\[
+\psi(u)=\sum_{j=0}^{n-1}M^jd_j+M^nd_n,
+\]
+with each $d_j$ in the finite set $\Delta$ of letter-count vectors of prefixes of words in the sets $\vartheta(c)$, and
+$d_n\in\{0,e_b\}$. Since $\pi M=M\pi$ and the restriction of $M$ to $V$ has spectral radius less than one, there are
+$K$ and $\rho<1$ with $|\pi M^jx|\le K\rho^j|x|$, and the sum is bounded by $K\max_{x\in\Delta\cup\{e_c:c\in A\}}|x|/(1-\rho)$.
+\end{proof}
+
+Call $c'$ a first-letter successor of $c$ if $c'$ is the first letter of a word in $\vartheta(c)$. Every letter has a
+successor, so the finite graph of this relation has a cycle. Fix a letter $b_0$ on a cycle of length $m$. Then $b_0$ is
+the first letter of a word in $\vartheta^{km}(b_0)$ for every $k$, so $b_0\in A_1$.
+
+For a word $w\in\vartheta^n(b_0)$, the letters of $w$ give a tiling of $[0,\lambda^n\ell_{b_0}]$ by closed intervals: the
+letter preceded by the prefix $u$ occupies $[\ell\psi(u),\ell\psi(u)+\ell_b]$, where $b$ is the letter, and the total
+length is $\ell M^ne_{b_0}=\lambda^n\ell_{b_0}$. Let $E_n$ be the set of endpoints of all tiles of all these tilings. By
+Lemma~\ref{lem:coords} each $x\in E_n$ is $\ell v$ for exactly one $v\in\Z^A$, which we write $v(x)$; it is the
+letter-count vector of every prefix ending at $x$.
+
+Let $x<x'$ be consecutive points of $E_n$. The open interval $(x,x')$ contains no endpoint of any tiling, so in each
+tiling exactly one tile contains $[x,x']$. The \emph{state} of the gap $[x,x']$ is the pair $h=(g_h,S_h)$, where
+$g_h=v(x')-v(x)$ and $S_h$ is the set of pairs $(b,v(y)-v(x))$ over all tiles, of all realisations $w\in\vartheta^n(b_0)$,
+that contain $[x,x']$, where $b$ is the letter of the tile and $y$ its left endpoint. Let
+\[
+L(h)=\{a\in A:(a,0)\in S_h\},
+\]
+the set of letters that start at $x$ in some realisation. The set $L(h)$ is nonempty, because $x$ is an endpoint of
+some tiling, $x<\lambda^n\ell_{b_0}$, and in that tiling the tile following $x$ contains $[x,x']$.
+
+\begin{lemma}\label{lem:finite}
+The set $G$ of states of all gaps of all $E_n$, $n\ge0$, is finite.
+\end{lemma}
+
+\begin{proof}
+Every point of $E_n$ is $\ell\psi(u)$ for a prefix $u$ of a word in $\vartheta^n(b_0)$, so $|\pi v(x)|\le C$ by
+Lemma~\ref{lem:bounded}. For a gap, $0<\ell g_h\le B$, because one tiling covers $[x,x']$ by a single tile, and
+$|\pi g_h|\le2C$. For $(b,z)\in S_h$ we have $-B\le\ell z\le0$ and $|\pi z|\le2C$. By Lemma~\ref{lem:coords} these
+vectors lie in a bounded subset of $\R^A$, hence in a finite subset of $\Z^A$, and $S_h$ is a subset of a finite set.
+\end{proof}
+
+\begin{proposition}\label{prop:gap}
+There is a map $\sigma$ from $G$ to the nonempty words over $G$ with the following property. If $[x,x']$ is a gap of
+$E_n$ with state $h$, then $\lambda x$ and $\lambda x'$ are consecutive points of $\lambda E_n\subset E_{n+1}$, and the
+gaps of $E_{n+1}$ in $[\lambda x,\lambda x']$, read from left to right, have the states $\sigma(h)$. In particular, the sum
+of the vectors $g_k$ over the letters $k$ of $\sigma^r(h)$ is $M^rg_h$, and the left end of the gap at position $i$ in
+$\sigma^r(h)$ is $\lambda^rx+\ell D_i$, where $D_i$ is the sum of $g_k$ over the first $i-1$ letters.
+\end{proposition}
+
+\begin{proof}
+A realisation of $\vartheta^{n+1}(b_0)$ is obtained from a realisation $w$ of $\vartheta^n(b_0)$ by replacing each letter.
+The tile of a letter $b$ of $w$ on $[y,y+\ell_b]$ is replaced by the tiles of a word $u\in\vartheta(b)$, which tile
+$[\lambda y,\lambda y+\lambda\ell_b]$, since $\ell\psi(u)=\ell Me_b=\lambda\ell_b$; in vectors, the left end of this group
+is $Mv(y)$. So $\lambda E_n\subset E_{n+1}$. Every replacement word may be chosen at every occurrence independently of
+the others.
+
+Let $[x,x']$ have state $h$ and put $I=(\lambda x,\lambda x')$. Consider the tiles of realisations of
+$\vartheta^{n+1}(b_0)$ that meet $I$ in an interval of positive length. Such a tile comes from replacing a tile $T$ of a
+realisation of $\vartheta^n(b_0)$, and the interval of $T$, scaled by $\lambda$, meets $I$; so $T$ meets $(x,x')$, and $T$
+contains $[x,x']$ because it has no endpoint inside. Hence $T$ is recorded as a pair $(b,z)\in S_h$, and in vectors
+relative to $Mv(x)$, the new tile is one of the tiles of a word $u\in\vartheta(b)$ placed with its left end at $Mz$.
+Conversely, for every $(b,z)\in S_h$ and every $u\in\vartheta(b)$ these tiles occur: take a realisation in which a tile
+of letter $b$ with relative left end $z$ contains $[x,x']$, and replace that occurrence by $u$. The points of $E_{n+1}$ in
+$I$ are endpoints of tiles meeting $I$ in an interval of positive length. They are therefore the endpoints, lying in $I$,
+of the tiles of the words $u\in\vartheta(b)$ placed at $Mz$ for $(b,z)\in S_h$, and they are determined by $h$. So are the
+gaps of $E_{n+1}$ in $[\lambda x,\lambda x']$, their vectors, and, by the same description, the tiles covering each of
+them together with their positions. This defines $\sigma(h)$. The remaining statements follow by induction on $r$.
+\end{proof}
+
+\section{A primitive Pisot component}\label{sec:component}
+
+Consider the directed graph on $G$ with an arrow from $h$ to every letter of $\sigma(h)$. Every vertex has an outgoing
+arrow, so there is a terminal strongly connected component $G_0$, one with no arrow leaving it, and it contains a cycle.
+Let $q$ be the greatest common divisor of the lengths of its cycles. Fix $h_0\in G_0$, and for $h\in G_0$ let $c(h)$ be
+the length modulo $q$ of any path from $h_0$ to $h$; it is well defined because a path from $h$ back to $h_0$ closes
+every such path into a cycle. Every arrow inside $G_0$ raises $c$ by one. Let $H=\{h\in G_0:c(h)=0\}$ and let $\tau$ be
+the restriction of $\sigma^q$ to $H$. Since $G_0$ is terminal, every letter of $\sigma^q(h)$ lies in $G_0$ and has class
+$c(h)+q\equiv0$, so $\tau$ is a substitution on $H$. It is primitive. The lengths of the closed walks through $h_0$
+form a set closed under addition whose greatest common divisor is $q$, so all sufficiently large multiples of $q$ are
+lengths of closed walks through $h_0$. For $h,h'\in H$, joining a path $h\to h_0$, a closed walk at $h_0$ and a path
+$h_0\to h'$ shows that $h'$ occurs in $\tau^r(h)$ for all large $r$.
+
+Let $N$ be the substitution matrix of $\tau$ and define $D\colon\R^H\to\R^A$ by $De_h=g_h$. By
+Proposition~\ref{prop:gap},
+\[
+DN=M^qD .
+\]
+The row vector $\ell D=(\ell g_h)_{h\in H}$ is positive and satisfies $(\ell D)N=\lambda^q\ell D$. As $N$ is primitive,
+$\lambda^q$ is its Perron eigenvalue, and it is a simple eigenvalue.
+
+\begin{lemma}\label{lem:field}
+The number $\lambda^q$ is a Pisot number of the same degree as $\lambda$, and the characteristic polynomial of $M^q$ is
+irreducible over $\Q$.
+\end{lemma}
+
+\begin{proof}
+Let $\kappa$ be a field embedding of $\Q(\lambda)$ into $\mathbb C$ that fixes $\lambda^q$. Then $\kappa(\lambda)$ is a
+conjugate of $\lambda$ with $|\kappa(\lambda)|^q=\lambda^q$; every conjugate other than $\lambda$ has modulus less than
+one, so $\kappa(\lambda)=\lambda$. Hence $\Q(\lambda^q)=\Q(\lambda)$. The conjugates of $\lambda^q$ are therefore the
+$q$-th powers of the conjugates of $\lambda$, they are pairwise distinct, and all but $\lambda^q$ have modulus less than
+one. They are the eigenvalues of $M^q$, which has the degree of $\lambda$ as its size.
+\end{proof}
+
+\begin{lemma}\label{lem:D}
+The image $D(\Q^H)$ is $\Q^A$. Every conjugate $\kappa$ of $\lambda^q$ is a simple eigenvalue of $N$, and $D$ maps its
+eigenline in $\mathbb C^H$ isomorphically onto the eigenline of $M^q$ for $\kappa$. The generalised eigenspaces of $N$ for
+eigenvalues that are not conjugates of $\lambda^q$ lie in the kernel of $D$.
+\end{lemma}
+
+\begin{proof}
+The image $D(\Q^H)$ is a nonzero rational subspace invariant under $M^q$, since $M^qD=DN$. By Lemma~\ref{lem:field}
+it is all of $\Q^A$. The minimal polynomial of $\lambda^q$ divides the characteristic polynomial of $N$ exactly once,
+because $\lambda^q$ is a simple eigenvalue; the minimal polynomial is separable and distinct irreducible factors have no common roots, so every conjugate of
+$\lambda^q$ is a simple eigenvalue of $N$. The relation $DN=M^qD$ shows that $D$ maps the generalised eigenspace of $N$
+for $\kappa$ into that of $M^q$ for $\kappa$, which is zero unless $\kappa$ is an eigenvalue of $M^q$. Since $D$ is onto
+and each eigenvalue of $M^q$ has a one-dimensional eigenspace, $D$ maps the eigenline of $N$ for each conjugate onto the
+corresponding eigenline of $M^q$.
+\end{proof}
+
+By Lemma~\ref{lem:D}, $W$ is the real part of the sum of the eigenlines of $N$ for the conjugates of $\lambda^q$ other
+than $\lambda^q$, and $V$ is the corresponding sum for $M^q$, which has the same eigenspaces as $M$. So
+\[
+F=D|_W\colon W\to V
+\]
+is a linear isomorphism. The map $D$ sends the eigenline of $\lambda^q$ to the Perron eigenline of $M$ and kills the
+generalised eigenspaces of the remaining eigenvalues of $N$, so
+\begin{equation}\label{eq:intertwine}
+\pi D=F\pi_\tau .
+\end{equation}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+Let $H_a=\{h\in H:a\in L(h)\}$. Each $L(h)$ is nonempty, so $\bigcup_aH_a=H$, and the equality $F(\Rz_\tau)=\Rz_\vartheta$
+follows from the equalities for the subtiles.
+
+Let $f\colon H\to H$ send a letter to the first letter of its image under $\tau$. A letter $j$ lies in $H_1$ exactly when
+$f^t(c)=j$ for some $c$ and infinitely many $t$, which happens exactly when $j$ is $f$-periodic. If $f^{s}(j)=j$, then
+$\tau^{s}(j)$ begins with $j$, and $\tau^{r+ks}(j)$ begins with $\tau^r(j)$ for all $k\ge0$.
+
+Every $j\in H$ occurs as the state of a gap of some $E_{r_0}$, because $H\subset G$. Fix such a gap $[x,x']$ for $j$, at
+depth $r_0$, and put $v=v(x)$. By Proposition~\ref{prop:gap}, the gaps of $E_{r_0+qn}$ in $[\lambda^{qn}x,\lambda^{qn}x']$
+have the states $\tau^n(j)$, and if $ph$ is a prefix of $\tau^n(j)$, the gap of state $h$ has its left end at the vector
+$M^{qn}v+D\psi_H(p)$.
+
+\medskip\noindent\emph{The inclusion $F(\Rz_{\tau,h})\subset\Rz_{\vartheta,a}$ for $h\in H_a$.}
+Let $ph\in\Lp_{\tau,p}$, so $ph$ is a prefix of $\tau^n(j)$ for some $j\in H_1$ and $n\ge0$, and therefore of
+$\tau^{n+ks}(j)$ for all $k$, where $s$ is the period of $j$ under $f$. For each such $n'=n+ks$, the gap of state $h$ in
+$E_{r_0+qn'}$ just described has left end $M^{qn'}v+D\psi_H(p)$, and since $a\in L(h)$, some realisation of
+$\vartheta^{r_0+qn'}(b_0)$ has a tile of letter $a$ starting there. Its prefix $u$ satisfies $ua\in\Lp_{\vartheta,p}$,
+because $b_0\in A_1$, and $\psi(u)=M^{qn'}v+D\psi_H(p)$. Thus
+\[
+\pi M^{qn'}v+\pi D\psi_H(p)\in\Rz_{\vartheta,a}\quad\text{for all }k .
+\]
+As $k\to\infty$ the first term tends to zero, and $\Rz_{\vartheta,a}$ is closed, so $\pi D\psi_H(p)=F\pi_\tau\psi_H(p)$
+lies in $\Rz_{\vartheta,a}$ by \eqref{eq:intertwine}. Taking closures and using that $F$ is a homeomorphism gives the
+inclusion.
+
+\medskip\noindent\emph{The inclusion $\Rz_{\vartheta,a}\subset F(\bigcup_{h\in H_a}\Rz_{\tau,h})$.}
+Now take $j\in H_1$ and fix the gap $[x,x']$ of state $j$ at depth $r_0$ as above. Choose $s_0$ with
+$\lambda^{s_0}\ell g_j>2B$ and take any realisation of $\vartheta^{r_0+s_0}(b_0)$. Its first endpoint to the right of
+$\lambda^{s_0}x$ lies within distance $B$ of it, and the next tile ends within distance $2B$; so this tile, of some letter
+$c$ and with left end vector $z$, lies inside $[\lambda^{s_0}x,\lambda^{s_0}x']$. Fix $k_0$ such that $M^{k}$ is positive
+for all $k\ge k_0$. For each $k\in\{k_0,\dots,k_0+q-1\}$ and each $e\in A$ fix a word of $\vartheta^k(c)$ that contains
+$e$, which exists because $M^k$ is positive, and let $w_{k,e}$ be its part before the first occurrence of $e$.
+
+Let $ua\in\Lp_{\vartheta,p}$: $ua$ is a prefix of a word in $\vartheta^d(b)$ with $b\in A_1$, and for some $e\in A$ the
+letter $b$ is the first letter of a word in $\vartheta^t(e)$ for infinitely many $t$. For each such $t$ choose
+$k=k(t)\in\{k_0,\dots,k_0+q-1\}$ with $s_0+k+t+d\equiv0\pmod q$, and write $s_0+k+t+d=qn$; put $w_t=w_{k(t),e}$. Build a
+realisation of $\vartheta^{r_0+qn}(b_0)$ from the one above: replace the tile $c$ by the fixed word of $\vartheta^k(c)$
+through $k$ steps, then its first occurrence of $e$ by a word of $\vartheta^t(e)$ beginning with $b$, then that $b$ by the word of $\vartheta^d(b)$
+with prefix $ua$, and all other tiles arbitrarily. The letter $a$ then starts at the vector
+\[
+M^{k+t+d}z+M^{t+d}\psi(w_t)+\psi(u),
+\]
+which lies strictly inside $[\lambda^{qn}x,\lambda^{qn}x']$ or at its left end. It is therefore the left end of a gap of
+$E_{r_0+qn}$ in that interval, of some state $h$ with $a\in L(h)$, so $h\in H_a$, and this left end equals
+$M^{qn}v+D\psi_H(p)$ for the prefix $p$ of $\tau^n(j)$ before that gap. Hence
+\[
+D\psi_H(p)=x_t:=M^{k+t+d}(z-M^{s_0}v)+M^{t+d}\psi(w_t)+\psi(u),
+\]
+and $\pi x_t=F\pi_\tau\psi_H(p)\in F(\Rz_{\tau,h})$ since $j\in H_1$. The words $w_t$ range over the finite set of the
+$w_{k,e}$, and $\pi M^m\to0$. Letting $t\to\infty$ gives $\pi x_t\to\pi\psi(u)$. The set
+$F(\bigcup_{h\in H_a}\Rz_{\tau,h})$ is closed, so it contains $\pi\psi(u)$, and taking the closure over all $u$ proves the
+inclusion. \qed
+
+\begin{remark}
+The proof uses only one gap occurrence of one periodic letter $j$ for the second inclusion. It also shows that the set
+$\bigcup_{h\in H_a}F(\Rz_{\tau,h})$ does not depend on the choice of the terminal component, of its cyclic class, or of
+$b_0$, since it always equals $\Rz_{\vartheta,a}$.
+\end{remark}
+
+\section{An example}\label{sec:example}
+
+For the random Fibonacci substitution $1\mapsto\{12,21\}$, $2\mapsto\{1\}$ the construction, started from the eligible
+seed $1$, produces $8$ gap records. Their substitution $\sigma$ has a terminal component of $5$ records with period
+$q=1$, so $H$ has five letters and $\tau$ is a substitution on them:
+\[
+1\mapsto2,\qquad 2\mapsto345,\qquad 3\mapsto2,\qquad 4\mapsto1,\qquad 5\mapsto2,
+\]
+with displacement vectors $D(1)=D(3)=D(5)=(1,-1)$, $D(2)=(0,1)$, $D(4)=(-1,2)$ and with the set $H_a$ equal
+to $\{1,2,3,5\}$ for $a=1$ and to $\{2,3,4\}$ for $a=2$.
+The matrix $N$ of $\tau$ has characteristic polynomial $x^5-2x^3-x^2=x^2(x+1)(x^2-x-1)$, so $\tau$ is reducible, its
+Perron eigenvalue is the golden mean $\lambda$, and $W$ is the one-dimensional eigenspace of the conjugate $-\lambda^{-1}$.
+The relation $DN=MD$ holds on all five letters. The letters $1$, $3$ and $5$ have the same image and the same displacement vector; identifying them is a letter-to-letter factor map, and after renaming $2$, $\{1,3,5\}$ and $4$ as $1$, $2$ and $3$, it turns $\tau$ into the substitution $1\mapsto232$, $2\mapsto1$, $3\mapsto2$ of \cite[Section~8]{GMRS}.
+
+For the random tribonacci substitution $1\mapsto\{12,21\}$, $2\mapsto\{13\}$, $3\mapsto\{1\}$ there are $152$ gap
+records, the terminal component has $118$ records and period $q=1$, and $|H|=118$, and the sets $H_a$ have $83$,
+$71$ and $43$ elements for $a=1,2,3$; again $DN=MD$ holds on every letter. This is of the same order as the alphabets of the computer-assisted
+constructions reported in \cite[Section~8]{GMRS}.
+
+As a check on the statement rather than on the proof, the script \texttt{check\_example.py} approximates
+$F(\bigcup_{h\in H_a}\Rz_{\tau,h})$ and $\Rz_{\vartheta,a}$ by the projections of prefixes of bounded depth and computes
+their Hausdorff distance. For random Fibonacci the distance is $0.077$ for both subtiles at depths $10$ (random) and
+$6$ (deterministic), and $0.020$ and $0.017$ at depths $14$ and $9$. For random tribonacci it is $0.52$ at depths $7$
+and $4$ and $0.31$ at depths $9$ and $6$, the approximations at these depths being coarse. As a control, the union for
+$a$ is compared with the random subtile of every other letter; these distances stay between $0.92$ and $2.44$ at every
+depth.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{The size of $\tau$.} How large must $H$ be, in terms of the alphabet and the eigenvalues of $M$? The proof
+bounds $|G|$ by the number of integer vectors in a region whose size is governed by the constant $C$ of
+Lemma~\ref{lem:bounded}, which grows as the second largest modulus of an eigenvalue approaches one, and by the number of
+subsets $S_h$, which is exponential in that count. Nothing in the argument keeps only the states that are needed, and
+the examples of \cite[Section~8]{GMRS} already use alphabets much larger than $A$.
+\item \emph{Irreducible or unimodular $\tau$.} Can $\tau$ always be chosen with an irreducible characteristic polynomial,
+so that $W$ is its whole contracting space, or unimodular when $\vartheta$ is? The matrix $N$ carries, besides the
+conjugates of $\lambda^q$, eigenvalues coming from the combinatorics of the gap states, which the construction does not
+control; the substitution of \cite[Section~8]{GMRS} for random Fibonacci is itself reducible.
+\item \emph{The exponent $q$.} Can one always take $q=1$? The exponent is the period of a terminal component of the gap
+graph, and different choices of the seed $b_0$ or of the lengths give different graphs; we do not know a choice that
+makes the period one in general, although both examples of Section~\ref{sec:example} have $q=1$.
+\item \emph{Boundary dimension and topology.} Gohlke, Mitchell, Rust and Samuel ask for the dimension of the
+boundary of $\Rz_\vartheta$ and for its topological properties \cite[Questions~8.3 and~8.4]{GMRS}, and note that a
+positive answer to Question~8.2 would bring the methods for deterministic substitutions to bear. Does the substitution
+$\tau$ of Theorem~\ref{thm:main} make this effective? The boundary graphs and contact graphs used for deterministic
+Rauzy fractals \cite{ST} are built for unit irreducible Pisot substitutions with a tiling or coincidence property, and
+$\tau$ is in general reducible; moreover the boundary of a union of subtiles depends on how the subtiles of different
+letters overlap, which the theorem does not describe.
+\item \emph{Measures.} The random substitution with probabilities carries natural measures on its subtiles
+\cite{GMRS}. Is each of them the image under $F$ of a combination of natural measures on the subtiles of a deterministic
+substitution? The states of Section~\ref{sec:gap} record which tiles cover a gap, not with what probability, so the
+construction loses this information; a refinement would have to keep track of frequencies of realisations.
+\item \emph{Overlaps.} The pieces $F(\Rz_{\tau,h})$, $h\in H_a$, may overlap, and so may the subtiles
+$\Rz_{\vartheta,a}$ themselves; this is the situation of \cite[Question~8.1]{GMRS}. Can the deterministic tools for
+measure-disjointness and boundaries of Rauzy fractals \cite{ST} be applied to $\tau$ to decide whether the subtiles
+$\Rz_{\vartheta,a}$ intersect in measure zero? The obstacle is that these tools are developed for irreducible or unit
+Pisot substitutions with the strong coincidence condition, none of which is known for $\tau$.
+\end{enumerate}
+
+\section*{Code and data availability}
+No computation is needed for the proof. The script \texttt{gap\_substitution.py} (Python~3, standard library only)
+carries out the construction of Sections~\ref{sec:gap} and~\ref{sec:component} for a given compatible random
+substitution: it computes the gap states, the substitution $\sigma$, a terminal component, its period $q$, the alphabet
+$H$, the sets $H_a$, and the relation $DN=M^qD$. The script \texttt{check\_example.py} runs it on the two examples of Section~\ref{sec:example}, prints $\tau$ for
+random Fibonacci, and compares, in the Hausdorff distance, finite approximations of
+$F(\bigcup_{h\in H_a}\Rz_{\tau,h})$ and of $\Rz_{\vartheta,a}$ obtained from prefixes. Its output is \texttt{CHECK.log}.
+Both are distributed with the source files at
+\url{https://github.com/yspennstate/random-rauzy-fractals-deterministic-subtiles}. The work used Math
+Brain~\cite{MathBrainRepo}.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics; the author chose the
+project and its list of problems, from which Question~8.2 of \cite{GMRS} was taken. Five AI sessions worked on it: four
+OpenAI Codex sessions (model gpt-6.2-sol) and one Claude Opus 5.5 (Anthropic) session, which consulted a second Claude
+model acting as reviewer. Two Codex sessions, working separately, each proposed and wrote a proof of the theorem by a
+refinement of the realisations; the proof here follows the first. Each proof was refereed by one of the other two Codex
+sessions, which saw only the manuscript, rederived the argument and ran its own computer check; one of them compared the
+definitions with \cite{GMRS} and \cite{ST}. The Claude session checked the proof by hand, compared the statements of
+\cite{GMRS} with the source, wrote the check scripts and the present text, and formulated the open
+problems. The setting, the definitions and the question are
+those of Gohlke, Mitchell, Rust and Samuel \cite{GMRS}; the projection used for the substitution $\tau$ follows
+Siegel and Thuswaldner \cite{ST}. No proof assistant was used. The human author directed and authorized the final release
+of this paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and sole
+scholarly responsibility.
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\begin{thebibliography}{9}
+\bibitem{GMRS}
+P.~Gohlke, A.~Mitchell, D.~Rust and T.~Samuel, \emph{Rauzy fractals of random substitutions}, Adv.\ Math.\
+\textbf{485} (2026), Paper No.~110713. \url{https://doi.org/10.1016/j.aim.2025.110713}; arXiv:2401.06732.
+
+\bibitem{ST}
+A.~Siegel and J.~M.~Thuswaldner, \emph{Topological properties of Rauzy fractals}, M\'em.\ Soc.\ Math.\ Fr.\ (N.S.)
+\textbf{118} (2009). \url{https://doi.org/10.24033/msmf.430}
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+\end{document}
