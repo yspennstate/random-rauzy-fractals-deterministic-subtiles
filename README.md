@@ -1,5 +1,7 @@
 # Random Rauzy fractals as unions of deterministic Rauzy subtiles
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25112984.svg)](https://doi.org/10.5281/zenodo.25112984)
+
 Yitzchak Shmalo
 
 ## Abstract
