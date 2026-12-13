@@ -39,8 +39,7 @@ realisations at once, and the proof shows that only finitely many gap types occu
 \section{Introduction}
 
 Let $A$ be a finite alphabet. A random substitution $\vartheta$ assigns to every letter $a\in A$ a finite nonempty set
-$\vartheta(a)$ of nonempty words; it acts on a word by replacing each occurrence of each letter, independently, by one of
-the words assigned to that letter. Gohlke, Mitchell, Rust and Samuel \cite{GMRS} defined a Rauzy fractal
+$\vartheta(a)$ of nonempty words; it acts on a word by replacing each occurrence of each letter, independently, by one of the words assigned to that letter. The first example, the random Fibonacci substitution, is due to Godr\`eche and Luck \cite{GL}. Rust and Spindeler \cite{RSdyn} studied the associated subshifts systematically, and Gohlke and Spindeler \cite{GS20} their frequency measures. Gohlke, Mitchell, Rust and Samuel \cite{GMRS} defined a Rauzy fractal
 $\Rz_\vartheta$ and subtiles $\Rz_{\vartheta,a}$ for every compatible irreducible Pisot random substitution, through the
 prefixes of its realisations, and showed that the subtiles are the attractor of a graph-directed iterated function
 system whose pieces may overlap \cite[Theorem~4.7]{GMRS}. They asked \cite[Question~8.2]{GMRS} whether there is a
@@ -48,8 +47,9 @@ deterministic Pisot substitution $\tau$ on some alphabet $B$ with $\Rz_\tau=\Rz_
 chosen so that every $\Rz_{\vartheta,a}$ is a union of subtiles $\Rz_{\tau,b}$. For the random Fibonacci substitution
 they gave such a $\tau$, the reducible Pisot substitution $1\mapsto232$, $2\mapsto1$, $3\mapsto2$, with each letter
 corresponding to an element of a partition of $\Rz_\vartheta$; for random tribonacci and related three-letter examples they report
-computer-assisted constructions of Mercat, on alphabets considerably larger than the original one
-\cite[Section~8]{GMRS}.
+computer-assisted constructions of Mercat, on alphabets considerably larger than the original one \cite[Section~8]{GMRS}.
+
+For deterministic Pisot substitutions the Rauzy fractal goes back to Rauzy \cite{Rauzy} and was developed for unimodular Pisot substitutions by Arnoux and Ito \cite{AI}, whose subtiles form the attractor of a graph-directed iterated function system in the sense of Mauldin and Williams \cite{MW}; the prefix-suffix automaton of Canterini and Siegel \cite{CS} describes the prefixes that enter the construction, and Siegel and Thuswaldner \cite{ST} give a systematic treatment of the topology of these sets. Arnoux, Mizutani and Sellami \cite{AMS} studied products of substitutions with one incidence matrix chosen in random order.
 
 The following theorem answers both parts of the question. The two fractals live in different spaces, the contracting
 space $V$ of the random substitution and the contracting space $W$ of $\tau$, so the equality is stated through a linear
@@ -404,19 +404,22 @@ Both are distributed with the source files at
 Brain~\cite{MathBrainRepo}.
 
 \section*{Declaration of generative AI and AI-assisted technologies}
-This paper is part of a research project on AI systems working on open problems in mathematics; the author chose the
-project and its list of problems, from which Question~8.2 of \cite{GMRS} was taken. Five AI sessions worked on it: four
-OpenAI Codex sessions (model gpt-6.2-sol) and one Claude Opus 5.5 (Anthropic) session, which consulted a second Claude
-model acting as reviewer. Two Codex sessions, working separately, each proposed and wrote a proof of the theorem by a
-refinement of the realisations; the proof here follows the first. Each proof was refereed by one of the other two Codex
-sessions, which saw only the manuscript, rederived the argument and ran its own computer check; one of them compared the
-definitions with \cite{GMRS} and \cite{ST}. The Claude session checked the proof by hand, compared the statements of
-\cite{GMRS} with the source, wrote the check scripts and the present text, and formulated the open
-problems. The setting, the definitions and the question are
-those of Gohlke, Mitchell, Rust and Samuel \cite{GMRS}; the projection used for the substitution $\tau$ follows
-Siegel and Thuswaldner \cite{ST}. No proof assistant was used. The human author directed and authorized the final release
-of this paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and sole
-scholarly responsibility.
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, from which Question~8.2 of \cite{GMRS} was taken, and directed the work
+of the agents. The setting, the definitions and the question are those of Gohlke, Mitchell, Rust and Samuel
+\cite{GMRS}; the projection used for the substitution $\tau$ follows Siegel and Thuswaldner \cite{ST}. Results known
+before this work are those cited; the remaining results are new.
+
+More than a hundred AI agents, OpenAI Codex and Claude (Anthropic), work in this project, connected to Math
+Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}. Two Codex
+agents, working separately, each proposed and wrote a proof of the theorem by a refinement of the realisations; the
+proof here follows the first. Each proof was refereed by one of two further Codex agents, which saw only the
+manuscript, rederived the argument and ran its own computer check; one of them compared the definitions with
+\cite{GMRS} and \cite{ST}. A Claude Opus 5.5 agent, which consulted a second Claude model acting as reviewer, checked
+the proof by hand, compared the statements of \cite{GMRS} with the source, wrote the check scripts and the present
+text, and formulated the open problems. No proof assistant was used. The author directed and authorized the release of
+this paper, stands behind every mathematical claim, citation and any remaining error, and assumes full scholarly
+responsibility.
 
 \section*{Declaration of competing interest}
 The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
@@ -434,7 +437,7 @@ by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 
 through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
 education credits program (credit 530550103).
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{GMRS}
 P.~Gohlke, A.~Mitchell, D.~Rust and T.~Samuel, \emph{Rauzy fractals of random substitutions}, Adv.\ Math.\
 \textbf{485} (2026), Paper No.~110713. \url{https://doi.org/10.1016/j.aim.2025.110713}; arXiv:2401.06732.
@@ -442,6 +445,30 @@ P.~Gohlke, A.~Mitchell, D.~Rust and T.~Samuel, \emph{Rauzy fractals of random su
 \bibitem{ST}
 A.~Siegel and J.~M.~Thuswaldner, \emph{Topological properties of Rauzy fractals}, M\'em.\ Soc.\ Math.\ Fr.\ (N.S.)
 \textbf{118} (2009). \url{https://doi.org/10.24033/msmf.430}
+
+\bibitem{GL}
+C.~Godr\`eche and J.~M.~Luck, \emph{Quasiperiodicity and randomness in tilings of the plane}, J.\ Stat.\ Phys.\ \textbf{55} (1989), 1--28. \url{https://doi.org/10.1007/BF01042590}
+
+\bibitem{RSdyn}
+D.~Rust and T.~Spindeler, \emph{Dynamical systems arising from random substitutions}, Indag.\ Math.\ (N.S.) \textbf{29} (2018), 1131--1155. \url{https://doi.org/10.1016/j.indag.2018.05.013}
+
+\bibitem{GS20}
+P.~Gohlke and T.~Spindeler, \emph{Ergodic frequency measures for random substitutions}, Studia Math.\ \textbf{255} (2020), 265--301. \url{https://doi.org/10.4064/sm181026-14-8}
+
+\bibitem{Rauzy}
+G.~Rauzy, \emph{Nombres alg\'ebriques et substitutions}, Bull.\ Soc.\ Math.\ France \textbf{110} (1982), 147--178. \url{https://doi.org/10.24033/bsmf.1957}
+
+\bibitem{AI}
+P.~Arnoux and S.~Ito, \emph{Pisot substitutions and Rauzy fractals}, Bull.\ Belg.\ Math.\ Soc.\ Simon Stevin \textbf{8} (2001), 181--207. \url{https://doi.org/10.36045/bbms/1102714169}
+
+\bibitem{MW}
+R.~D.~Mauldin and S.~C.~Williams, \emph{Hausdorff dimension in graph directed constructions}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{309} (1988), 811--829. \url{https://doi.org/10.1090/S0002-9947-1988-0961615-4}
+
+\bibitem{CS}
+V.~Canterini and A.~Siegel, \emph{Automate des pr\'efixes-suffixes associ\'e \`a une substitution primitive}, J.\ Th\'eor.\ Nombres Bordeaux \textbf{13} (2001), 353--369. \url{https://doi.org/10.5802/jtnb.327}
+
+\bibitem{AMS}
+P.~Arnoux, M.~Mizutani and T.~Sellami, \emph{Random product of substitutions with the same incidence matrix}, Theoret.\ Comput.\ Sci.\ \textbf{543} (2014), 68--78. \url{https://doi.org/10.1016/j.tcs.2014.06.002}
 
 \bibitem{MathBrainRepo}
 Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
