@@ -12,7 +12,7 @@ Gohlke, Mitchell, Rust and Samuel attached a Rauzy fractal and its subtiles to e
 
 ## Files
 
-- `random-rauzy-fractals-deterministic-subtiles.tex`, `random-rauzy-fractals-deterministic-subtiles.pdf`: the paper.
+- `random-rauzy-fractals-deterministic-subtiles.tex`, [`random-rauzy-fractals-deterministic-subtiles.pdf`](random-rauzy-fractals-deterministic-subtiles.pdf): the paper.
 - `gap_substitution.py`: builds the gap substitution of a compatible random substitution (gap states, the substitution
   on them, a terminal component, its period q, the alphabet H and the sets H_a).
 - `check_example.py`: for random Fibonacci and random tribonacci, checks DN = M^q D exactly and compares, in the
